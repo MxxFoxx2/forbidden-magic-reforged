@@ -77,6 +77,14 @@ class ResearchCatalogTest {
     }
 
     @Test
+    void stockThaumcraftCatalogNeedsNoAutomaticStageRegistry() {
+        for (ResearchDefinition definition : ForbiddenMagicResearchCatalog.definitions(allOn())) {
+            assertEquals(1, definition.stages().size(),
+                definition.id() + " would require the patched research stage registry");
+        }
+    }
+
+    @Test
     void everyEntryHasStagesAndNonNegativeComplexity() {
         for (ResearchDefinition definition : ForbiddenMagicResearchCatalog.definitions(allOn())) {
             assertFalse(definition.stages().isEmpty(), definition.id() + " must have stages");
