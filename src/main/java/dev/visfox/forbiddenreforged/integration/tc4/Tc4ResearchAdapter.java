@@ -107,7 +107,10 @@ public final class Tc4ResearchAdapter {
         for (ResearchItem item : translated) {
             ResearchCategories.addResearch(item);
         }
-        ResearchStageRegistry.registerAutomaticStages(automaticStageKeys);
+        // Stock Thaumcraft 1.1.2 lacks this hook. Only multi-stage research needs it.
+        if (!automaticStageKeys.isEmpty()) {
+            ResearchStageRegistry.registerAutomaticStages(automaticStageKeys);
+        }
     }
 
     /**
